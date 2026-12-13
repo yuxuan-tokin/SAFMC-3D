@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAFMC · Flight lab</title><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head>
+<body><header><b><i>◈</i> SAFMC <small>/ FLIGHT LAB</small></b>
+<select id="source" aria-label="Source"><option value="17">Arena 17</option><option value="42">Arena 42</option><option value="83">Arena 83</option><option value="solo">PX4 · Solo</option><option value="swarm">PX4 · Swarm</option><option value="live">Gazebo live</option><option value="record">Last local run</option></select>
+<select id="mode" aria-label="Sharing"><option value="lossy">Distance loss</option><option value="reliable">Reliable</option><option value="independent">Independent</option></select>
+<span id="status">Loading…</span></header>
+<main><section id="view"><div class="tools"><button id="reset">Orbit</button><button id="top">Top</button><button id="follow">Follow</button>
+<select id="rays" aria-label="Rays"><option value="one">Selected ToF</option><option value="all">All 1,536 rays</option><option value="off">Hide rays</option></select></div>
+<div class="key"><span>● True path</span><span>● SLAM nodes</span><span>● Peer cells</span><span>● Token</span></div></section>
+<aside><div class="row"><strong>Inspector</strong><select id="id" aria-label="Drone"><option value="0">Drone 0</option><option value="1">Drone 1</option><option value="2">Drone 2</option></select></div>
+<div id="stats"></div>
+<div class="row"><strong>Occupancy</strong><small id="pgo"></small></div>
+<canvas id="grid" width="360" height="360"></canvas>
+<div class="row"><strong>ToF · ±10°</strong><select id="sensor" aria-label="Sensor"></select></div>
+<div class="row"><div id="zones"></div><div class="guide"><span>● In band</span><span>● Tilt rejected</span><span>● Outside range</span><small>Ideal geometry<br>before noise</small></div></div>
+<div id="net"></div></aside></main>
+<footer><button id="play">Play</button><output id="clock"></output><input type="range" id="time" min="0" max="72" step=".01" value="24"><select id="speed" aria-label="Speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select>×</footer>
+<script type="module" src="app.js"></script></body></html>
