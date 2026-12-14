@@ -24,9 +24,13 @@ for(let [src,n] of [['solo',1],['swarm',3]]){
  await p.waitForFunction(()=>document.querySelector('#pgo').textContent.startsWith('48 nodes'))
  console.log(src, await p.locator('#pgo').innerText(),await p.locator('#net').innerText())
 }
-for(let mode of ['reliable','lossy']){
+for(let mode of ['reliable','lossy','map-only','map-lossy']){
  await p.selectOption('#mode',mode)
- await p.waitForFunction(m=>document.querySelector('#status').textContent.includes('REPLAY')&&document.querySelector('#net').textContent.includes('peer scans')&&(m==='reliable')===document.querySelector('#net').textContent.includes('· 0/'),mode)
+ await p.waitForFunction(m=>document.querySelector('#status').textContent.includes('REPLAY')&&document.querySelector('#net').textContent.includes('peer scans')&&(['reliable','map-only'].includes(m))===document.querySelector('#net').textContent.includes('· 0/'),mode)
 }
+await p.selectOption('#mode','px4')
+await p.waitForFunction(()=>document.querySelector('#pgo').textContent.endsWith('· 0 PGO')&&document.querySelector('#net').textContent==='No peer network')
+await p.selectOption('#source','17')
+await p.waitForFunction(()=>document.querySelector('#mode').value==='independent'&&document.querySelector('#status').textContent.includes('REPLAY'))
 await browser.close()
 if(errors.length)throw Error(errors.join())

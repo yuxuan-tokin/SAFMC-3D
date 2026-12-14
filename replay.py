@@ -8,6 +8,8 @@ import simulate as sim
 from network import Network
 from score import reference,score
 
+MODES = ['independent','reliable','lossy','map-only','map-lossy','px4']
+
 class Radio(Network):
     def turns(self):
         for delay in super().turns():
@@ -46,13 +48,15 @@ class Experiment:
         self.seed,self.count,self.start,self.mode=seed,count,start,mode
         self.w,self.p,_=sim.arena(seed)
         self.libs=libs or load_libs(count)
-        for i,lib in enumerate(self.libs):assert lib.initialize(i)==1436
+        for i,lib in enumerate(self.libs):
+            assert lib.initialize(i)==1436
+            lib.enable_peer_icp(int(mode in ('reliable','lossy')))
         self.truth=np.zeros((count,1080,6))
         self.depth=np.empty((count,1081,8,64),np.int16)
         self.status=np.empty(self.depth.shape,'u1')
         self.rays=np.empty((count,1080,8,64),np.int16)
         self.tracks=np.zeros((count,1800,3))
-        self.radio=Radio(self.libs,self.tracks,radio_seed,mode=='lossy') if mode!='independent' else None
+        self.radio=Radio(self.libs,self.tracks,radio_seed,mode in ('lossy','map-lossy')) if mode not in ('independent','px4') else None
         self.cells=bytearray()
         self.run=dict(raw=[],times=[],paths=[],network=[],commits=[],events=[],mode=mode)
         if self.radio:
@@ -121,7 +125,7 @@ class Experiment:
             lib.raw_origin(xy.ctypes.data)
             self.raw[i].append(xy.tolist())
             assert lib.add_node(n)==n
-            commits.append(bool(((n+1)%5==0 or k==47) and lib.solve(n+1,k==47,self.stats[i].ctypes.data)))
+            commits.append(bool(self.mode!='px4' and ((n+1)%5==0 or k==47) and lib.solve(n+1,k==47,self.stats[i].ctypes.data)))
             record=C.create_string_buffer(1436)
             path=[]
             for j in range(n+1):
@@ -175,7 +179,7 @@ if __name__=='__main__':
     pos=[a['p'+str(i)] for i in range(count)]
     att=[a['a'+str(i)] for i in range(count)]
     report={'input_sha256':hashlib.sha256(raw.read_bytes()).hexdigest(),'seed':int(a['seed'])}
-    for mode in (['independent','reliable','lossy'] if count==3 else ['independent']):
+    for mode in (MODES if count==3 else ['independent']):
         e=Experiment(int(a['seed']),count,int(a['start']),mode,int(a['seed']),libs)
         for field in ['truth','ts','depth','status','rays']:setattr(e,field,a[field])
         for f in range(1080):e.advance(f,pos,att)

@@ -149,6 +149,10 @@ async function load(){
  const serial=++request,src=$('source').value,refresh=live&&src==='live'&&world!=null
  play(false);live=src==='live'
  $('mode').disabled=live||['record','solo'].includes(src)
+ for(const option of $('mode').options){
+   option.hidden=src!=='swarm'&&['px4','map-only','map-lossy'].includes(option.value)
+   if(option.hidden&&option.selected)$('mode').value='independent'
+ }
  if(src==='solo')$('mode').value='independent'
  for(let id of ['time','play','speed'])$(id).disabled=live
  if(!refresh)$('status').textContent='Loading…'

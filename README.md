@@ -12,8 +12,7 @@ Install Node.js with npm and Python 3.10 or later. On Windows double-click
 The launcher opens a loopback-only browser tab. Keep its terminal open.
 No online map service or external graphics CDN is needed after setup.
 
-- Select **Indoor PX4 · Swarm** to switch between independent, reliable and
-  lossy SLAM on one recorded three-drone flight in arena 17. **Indoor PX4 · Solo**
+- Select **Indoor PX4 · Swarm** to compare six mapping modes on one recorded three-drone flight in arena 17. **Indoor PX4 · Solo**
   shows a separate single-vehicle check. Blue traces PX4 estimates at the nodes.
 - Select **Arena 17**, **42** or **83** for the lightweight simulator.
   Choose independent, reliable sharing or distance-dependent loss.
@@ -132,7 +131,7 @@ eight sensors at a common rendering pose.
 each PX4 ULog and replays live/raw.npz. To repeat the mapping without flight,
 activate the simulation environment and run `python replay.py live/raw.npz`.
 The input contains truth for evaluation and radio distance, noisy depths and
-status, per-sensor timestamps and separate PX4 histories. The three modes
+status, per-sensor timestamps and separate PX4 histories. The six swarm modes
 restart SLAM and the simulated network. The core C code handles projection,
 graph optimization, token state and occupancy. Python schedules the
 packets. Each datagram has independent loss probability
@@ -144,28 +143,63 @@ results.json and audit.json. The 3D SLAM and PX4 paths use nominal height
 
 ### Arena 17 indoor results
 
-One 72-second, three-vehicle flight. Each number is the mean of three
-per-drone scores. Raw PX4 horizontal RMSE was 17.1 cm. The final trajectory
-uses 48 optimized nodes compared with Gazebo truth at their timestamps.
+The same 72-second flight supplies all six modes. The simulator now uses
+the difference between optimized yaw and PX4 yaw for both rotation and
+translation when anchoring subsequent nodes after PGO. Earlier results
+used the absolute optimized yaw in the translation calculation. This fix
+affects the PC simulator. The onboard code already used relative yaw.
 
-| Mode | Horizontal trajectory RMSE | Occupied surface RMSE | Known cells | Surface coverage |
+**Sharing scans roughly doubled coverage.** Adding peer ICP increased
+trajectory and surface error on this flight. Sharing without peer ICP
+also marked more true obstacles as free, so no single mode won every metric.
+
+| Viewer mode | Trajectory RMSE | Occupied surface RMSE | Known cells | Surface coverage | False-free |
+|---|---:|---:|---:|---:|---:|
+| PX4 only | 17.08 cm | 7.11 cm | 23.53% | 28.60% | 0.119% |
+| Independent | 19.04 cm | 10.26 cm | 23.40% | 23.83% | 0.072% |
+| Map only · reliable | 19.04 cm | 9.51 cm | 53.53% | 52.89% | 0.398% |
+| Full · reliable | 20.68 cm | 11.22 cm | 53.52% | 50.94% | 0.201% |
+| Map only · lossy | 19.04 cm | 9.45 cm | 53.38% | 54.71% | 0.278% |
+| Full · lossy | 20.68 cm | 10.96 cm | 53.50% | 51.74% | 0.206% |
+
+PX4 only projects scans at raw PX4 poses without optimization. Independent
+runs local ICP and PGO. Map only adds peer scans and pose updates to the
+occupancy grid while keeping optimization local. Full also matches scans
+from lower-ID peers. Map only and Full use identical packet schedules within
+each network condition. The two Full runs each had six peer constraints
+in the final solve.
+
+Each entry averages three per-drone scores. Trajectory RMSE compares the
+final 48 horizontal positions with Gazebo truth at scheduled node times.
+The latest PX4 position could be up to 60 ms older. Known cells include free
+and occupied cells. Surface RMSE measures each occupied cell's distance to
+the nearest true obstacle boundary on the 5 cm grid. Coverage counts true
+boundary cells within 15 cm of a predicted occupied cell. False-free is the
+fraction of predicted free cells that lie inside true obstacles.
+
+#### Matched obstacle surfaces
+
+For each drone, keep true surface cells with a predicted occupied cell
+within the specified distance in every mode in the table below. Measure
+the distance from those same true cells to each map, compute RMSE per drone
+and average. At 30 cm the comparison includes 693, 504 and 705 cells for
+drones 0, 1 and 2. These scores exclude missed surfaces and can overlook
+spurious obstacles. Read them alongside coverage and false-free rates.
+
+| Cutoff | Independent | Map only · reliable | Full · reliable | Full · lossy |
 |---|---:|---:|---:|---:|
-| Independent | 19.5 cm | 10.6 cm | 23.4% | 24.4% |
-| Reliable sharing | 20.8 cm | 11.3 cm | 53.4% | 50.5% |
-| Distance-dependent loss | 20.8 cm | 11.0 cm | 53.4% | 51.0% |
+| 15 cm | 7.40 cm | 6.15 cm | 7.50 cm | 7.49 cm |
+| 30 cm | 11.38 cm | 9.41 cm | 10.41 cm | 10.32 cm |
+| 50 cm | 16.18 cm | 12.99 cm | 13.78 cm | 13.68 cm |
 
-Known cells include occupied and free cells. Surface error uses the distance
-from each predicted occupied cell to the nearest simulated obstacle boundary
-on the 5 cm grid. Coverage counts true boundary cells within 15 cm of a
-predicted occupied cell. The maps cover different areas. Sharing more than
-doubled coverage while trajectory and surface errors increased in this run.
-Neither SLAM mode improved on raw PX4 trajectory RMSE.
+[Matched scores](data/common.json) include this four-mode audit and a
+separate six-mode comparison. Adding modes changes which cells qualify.
 
-Both sharing modes accepted six peer constraints across the group and
-received 282 of 282 eligible scan deliveries (47 nodes × 6 directed links,
-with the final node outside the exchange window). Loss dropped 823 of
-11,451 datagrams, including 115 tokens. The protocol made 736 retries.
-See [per-drone results](data/results.json) and [solo results](data/solo-results.json).
+All sharing runs received 282 of 282 eligible scan deliveries (47 nodes ×
+6 directed links, with the final node outside the exchange window).
+Each lossy run dropped 823 of 11,451 datagrams, including 115 tokens,
+and made 736 retries. See [per-drone results](data/results.json)
+and [separate solo flight](data/solo-results.json).
 
 All three PX4 logs showed range and flow aiding in 72/72 status samples.
 Drone 0 logged a gyro sample gap in optical flow. Drones 1 and 2 briefly
@@ -175,13 +209,31 @@ motion in every mode. Timing checks rejected 1, 0 and 5 sensor frames
 respectively, with no skipped graph slots. Peak absolute roll or pitch
 was 5.8°, so this run does not stress large tilts.
 
+### Limits and next experiments
+
+This is a paired algorithm comparison on one route set, one layout and
+one loss realization. The three drones share observations and cannot be
+treated as independent flights. The simulated ToF sees static geometry
+only. Two vehicles came within 0.63 m, where real sensors might see a peer.
+The clock model omits ESP32 synchronization failures. The radio model
+omits access-point placement, queues, burst loss and hardware processing time.
+
+Before drawing field conclusions, investigate the failsafe and individual
+ICP matches against truth. Repeat across layouts, sensor seeds and ID
+assignments. Test turns, higher tilt, moving peers, different sensor
+mounting errors, flow dropouts and temporary disconnections. Measure
+delivery latency, token circulation, memory and execution time on hardware.
+These checks remain open.
+
 ### Repeating the bundled comparison
 
 After setup, run these commands from this directory in Ubuntu.
 
 ```sh
 source ~/SAFMC-115/.venv/bin/activate
+python build_host.py
 python replay.py data/swarm-input.npz
+python common.py live > live/common.json
 ```
 
 This overwrites the mapping outputs in live/. The saved input fixes vehicle

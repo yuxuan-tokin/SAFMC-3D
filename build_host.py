@@ -50,6 +50,13 @@ patch('if (motion_lookup(&history,us,&measured))','if(us>snapshot_us || snapshot
 patch('measured.x-current.x,measured.y-current.y);','''cosf(heading(current.q))*(measured.x-current.x)+sinf(heading(current.q))*(measured.y-current.y),
          -sinf(heading(current.q))*(measured.x-current.x)+cosf(heading(current.q))*(measured.y-current.y));
     return 1;''')
+# Anchor translation and rotation must use the same map-to-odometry rotation.
+patch('cosf(end[2]),s=sinf(end[2])','cosf(correction.yaw),s=sinf(correction.yaw)')
+patch('int receive(', """static int peer_icp=1;
+void enable_peer_icp(int enabled) { peer_icp=enabled; }
+int receive(""")
+# Store every delivered record for mapping before deciding whether to match.
+patch('if (owner>self)', 'if (!peer_icp || owner>self)')
 code += '\nvoid raw_origin(float *out){out[0]=origin.x;out[1]=origin.y;}\n'
 Path('build').mkdir(exist_ok=True)
 Path('build/host.c').write_text(code)

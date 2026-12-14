@@ -15,7 +15,8 @@ def check(w,a):
 for seed in ('17','42','83'):
     for mode in ('independent','reliable','lossy'):check(read(seed),read(seed+'-'+mode))
 check(*read('solo'))
-runs=[read('swarm-'+mode) for mode in ('independent','reliable','lossy')]
+modes=('independent','reliable','lossy','map-only','map-lossy','px4')
+runs=[read('swarm-'+mode) for mode in modes]
 for w,a in runs:
     check(w,a)
     assert w==runs[0][0] and a['raw']==runs[0][1]['raw']
@@ -25,8 +26,14 @@ import hashlib
 data=Path('data')
 report=json.loads((data/'results.json').read_text())
 assert hashlib.sha256((data/'swarm-input.npz').read_bytes()).hexdigest()==report['input_sha256']
-for mode in ('independent','reliable','lossy'):
+for idx in (3,4):
+    assert runs[idx][1]['paths']==runs[0][1]['paths']
+    assert runs[idx][1]['network']==runs[idx-2][1]['network']
+assert runs[5][1]['paths'][-1]==runs[5][1]['raw'] and not runs[5][1]['network']
+assert not any(any(row) for row in runs[5][1]['commits'])
+for mode in modes:
     result=report[mode]
+    assert any(d['peer_constraints'] for d in result['drones']) == (mode in ('reliable','lossy'))
     assert result['skipped_slots']==[] and len(result['drones'])==3
     assert result['rejected_sensor_frames']==report['independent']['rejected_sensor_frames']
     assert [d['px4_rmse_m'] for d in result['drones']]==[d['px4_rmse_m'] for d in report['independent']['drones']]
