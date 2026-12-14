@@ -207,7 +207,7 @@ This comparison does not hold the total loss rate constant.
 
 ### Arena 17 indoor results
 
-The same 72-second flight supplies all six modes. The simulator now uses
+The same 72-second flight supplies all seven modes. The simulator now uses
 the difference between optimized yaw and PX4 yaw for both rotation and
 translation when anchoring subsequent nodes after PGO. Earlier results
 used the absolute optimized yaw in the translation calculation. This fix
@@ -219,7 +219,7 @@ also marked more true obstacles as free, so no single mode won every metric.
 
 | Viewer mode | Trajectory RMSE | Occupied surface RMSE | Known cells | Surface coverage | False-free |
 |---|---:|---:|---:|---:|---:|
-| PX4 only | 17.08 cm | 7.11 cm | 23.53% | 28.60% | 0.119% |
+| PX4 only | 17.07 cm | 7.11 cm | 23.53% | 28.60% | 0.119% |
 | Independent | 19.04 cm | 10.26 cm | 23.40% | 23.83% | 0.072% |
 | Map only · reliable | 19.04 cm | 9.51 cm | 53.53% | 52.89% | 0.398% |
 | Full · reliable | 20.68 cm | 11.22 cm | 53.52% | 50.94% | 0.201% |
