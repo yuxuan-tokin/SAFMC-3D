@@ -14,4 +14,29 @@ def check(w,a):
     print(n, 'vehicles, max tilt per axis in degrees',[[round(max(abs(p[j]) for p in seq)*180/math.pi,1) for j in (3,4)] for seq in w['poses']])
 for seed in ('17','42','83'):
     for mode in ('independent','reliable','lossy'):check(read(seed),read(seed+'-'+mode))
-for case in ('solo','swarm'):check(*read(case))
+check(*read('solo'))
+runs=[read('swarm-'+mode) for mode in ('independent','reliable','lossy')]
+for w,a in runs:
+    check(w,a)
+    assert w==runs[0][0] and a['raw']==runs[0][1]['raw']
+assert not runs[0][1]['network']
+assert runs[1][1]['network'][-1][1]==0 and runs[2][1]['network'][-1][1]>0
+import hashlib
+data=Path('data')
+report=json.loads((data/'results.json').read_text())
+assert hashlib.sha256((data/'swarm-input.npz').read_bytes()).hexdigest()==report['input_sha256']
+for mode in ('independent','reliable','lossy'):
+    result=report[mode]
+    assert result['skipped_slots']==[] and len(result['drones'])==3
+    assert result['rejected_sensor_frames']==report['independent']['rejected_sensor_frames']
+    assert [d['px4_rmse_m'] for d in result['drones']]==[d['px4_rmse_m'] for d in report['independent']['drones']]
+for prefix,count in [('solo-',1),('',3)]:
+    logs=json.loads((data/(prefix+'audit.json')).read_text())
+    assert len(logs)==count
+    for log in logs:
+        for key,active in log['active'].items():
+            if key in ('cs_opt_flow','cs_rng_hgt'):
+                assert active>0
+            else:
+                assert active==0
+print('Verified input digest, matched PX4 trajectories and indoor estimator flags')

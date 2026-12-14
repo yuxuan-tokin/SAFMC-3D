@@ -1,0 +1,98 @@
+[
+  {
+    "drone": 0,
+    "status_samples": 72,
+    "active": {
+      "cs_opt_flow": 72,
+      "cs_rng_hgt": 72,
+      "cs_gps": 0,
+      "cs_gps_hgt": 0,
+      "cs_gps_yaw": 0,
+      "cs_ev_pos": 0,
+      "cs_ev_vel": 0,
+      "cs_ev_hgt": 0,
+      "cs_ev_yaw": 0,
+      "cs_mag_hdg": 0,
+      "cs_mag_3d": 0,
+      "cs_baro_hgt": 0
+    },
+    "params": {
+      "EKF2_GPS_CTRL": 0,
+      "EKF2_EV_CTRL": 0,
+      "EKF2_MAG_TYPE": 5,
+      "EKF2_BARO_CTRL": 0,
+      "EKF2_OF_CTRL": 1,
+      "EKF2_RNG_CTRL": 2,
+      "EKF2_HGT_REF": 2,
+      "MC_ROLL_P": 6.5,
+      "MC_PITCH_P": 6.5,
+      "MC_YAW_P": 2.799999952316284,
+      "MPC_XY_P": 0.949999988079071,
+      "MPC_TILTMAX_AIR": 45.0
+    }
+  },
+  {
+    "drone": 1,
+    "status_samples": 72,
+    "active": {
+      "cs_opt_flow": 72,
+      "cs_rng_hgt": 72,
+      "cs_gps": 0,
+      "cs_gps_hgt": 0,
+      "cs_gps_yaw": 0,
+      "cs_ev_pos": 0,
+      "cs_ev_vel": 0,
+      "cs_ev_hgt": 0,
+      "cs_ev_yaw": 0,
+      "cs_mag_hdg": 0,
+      "cs_mag_3d": 0,
+      "cs_baro_hgt": 0
+    },
+    "params": {
+      "EKF2_GPS_CTRL": 0,
+      "EKF2_EV_CTRL": 0,
+      "EKF2_MAG_TYPE": 5,
+      "EKF2_BARO_CTRL": 0,
+      "EKF2_OF_CTRL": 1,
+      "EKF2_RNG_CTRL": 2,
+      "EKF2_HGT_REF": 2,
+      "MC_ROLL_P": 6.5,
+      "MC_PITCH_P": 6.5,
+      "MC_YAW_P": 2.799999952316284,
+      "MPC_XY_P": 0.949999988079071,
+      "MPC_TILTMAX_AIR": 45.0
+    }
+  },
+  {
+    "drone": 2,
+    "status_samples": 72,
+    "active": {
+      "cs_opt_flow": 72,
+      "cs_rng_hgt": 72,
+      "cs_gps": 0,
+      "cs_gps_hgt": 0,
+      "cs_gps_yaw": 0,
+      "cs_ev_pos": 0,
+      "cs_ev_vel": 0,
+      "cs_ev_hgt": 0,
+      "cs_ev_yaw": 0,
+      "cs_mag_hdg": 0,
+      "cs_mag_3d": 0,
+      "cs_baro_hgt": 0
+    },
+    "params": {
+      "EKF2_GPS_CTRL": 0,
+      "EKF2_EV_CTRL": 0,
+      "EKF2_MAG_TYPE": 5,
+      "EKF2_BARO_CTRL": 0,
+      "EKF2_OF_CTRL": 1,
+      "EKF2_RNG_CTRL": 2,
+      "EKF2_HGT_REF": 2,
+      "MC_ROLL_P": 6.5,
+      "MC_PITCH_P": 6.5,
+      "MC_YAW_P": 2.799999952316284,
+      "MPC_XY_P": 0.949999988079071,
+      "MPC_TILTMAX_AIR": 45.0
+    }
+  }
+]

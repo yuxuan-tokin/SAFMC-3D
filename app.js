@@ -68,7 +68,7 @@ const fleet=[0x50f4ce,0x6db2ff,0xff8098].map((c,i)=>{
   mesh(body,new T.CylinderGeometry(.15,.15,.025,20),c,x*.246,.05,z*.246)
  }
  const ring=mesh(scene,new T.TorusGeometry(.53,.023,6,40),0xffda68,0,0,0);ring.rotation.x=pi/2
- return {body,ring,rays:line(0xffffff,true),truth:line(0x62e6c8),est:line(0xffae58)}
+ return {body,ring,rays:line(0xffffff,true),truth:line(0x62e6c8),raw:line(0x65baff),est:line(0xffae58)}
 })
 const colors=['#62e6c8','#ff7280','#ffda68'],rgb=colors.map(x=>new T.Color(x).toArray())
 for(let i=0;i<8;i++)$('sensor').add(new Option('S'+i+' · '+[45,0,-45,-90,-135,180,135,90][i]+'°',i))
@@ -108,6 +108,8 @@ function grid(k,id){
  $('pgo').textContent=(k+1)+' nodes · '+run.commits.slice(0,k+1).filter(a=>a[id]).length+' PGO'
  for(let [i,obj] of fleet.entries()){
   const pts=k<0||i>=world.poses.length?[]:run.paths[k][i].slice(0,k+1)
+  obj.raw.visible=!!run.raw&&i===id
+  if(obj.raw.visible)put(obj.raw,run.raw[i].slice(0,k+1).flatMap(([n,e])=>[e,1.02,-n]))
   put(obj.est,pts.flatMap(([n,e])=>[e,1.04,-n]))
   obj.est.visible=i===id&&i<world.poses.length
  }
@@ -134,6 +136,8 @@ function setup(d,a){
    $('id').options[i].disabled=i>=d.poses.length
    for(let part of Object.values(obj))part.visible=i<d.poses.length
  }
+ $('rawKey').hidden=!run.raw
+ if(a.mode)$('mode').value=a.mode
  world.rays=d.rays.map(x=>new Int16Array(bytes(x).buffer))
  run.cells=bytes(a.cells)
  dirty=true;lastKey=lastFrame=''
@@ -144,12 +148,14 @@ function setup(d,a){
 async function load(){
  const serial=++request,src=$('source').value,refresh=live&&src==='live'&&world!=null
  play(false);live=src==='live'
- $('mode').disabled=live||['record','solo','swarm'].includes(src)
+ $('mode').disabled=live||['record','solo'].includes(src)
+ if(src==='solo')$('mode').value='independent'
  for(let id of ['time','play','speed'])$(id).disabled=live
  if(!refresh)$('status').textContent='Loading…'
  try{
   if(live||['record','solo','swarm'].includes(src)){
-   const resp=await fetch(['solo','swarm'].includes(src)?'data/'+src+'.gz':'live/session.gz',{cache:'no-store'})
+   const file=src==='swarm'?'data/swarm-'+$('mode').value+'.gz':src==='solo'?'data/solo.gz':'live/session.gz'
+   const resp=await fetch(file,{cache:'no-store'})
    if(!resp.ok)throw Error('Start Gazebo bridge')
    const stamp=resp.headers.get('last-modified')+' '+resp.headers.get('content-length')
    if(refresh&&stamp===liveStamp){
@@ -185,6 +191,7 @@ function draw(){
  if(frame!==lastFrame){
   ctx.putImageData(img,0,0)
   path(world.poses[id].slice(0,f+1),'#62e6c8')
+  if(k>=0&&run.raw)path(run.raw[id].slice(0,k+1),'#65baff')
   if(k>=0)path(run.paths[k][id].slice(0,k+1),'#ffae58')
  }
  for(let [i,obj] of fleet.entries()){

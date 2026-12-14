@@ -26,6 +26,31 @@ patch('measured.q,0,','measured.q,heading(current.q),')
 patch('origin.x,origin.y,0','origin.x,origin.y,heading(origin.q)')
 patch('correction.yaw};','correction.yaw+raw.yaw};')
 patch('correction.yaw=end[2];','correction.yaw=end[2]-heading(origin.q);')
+patch('void project(int k,', 'int project(int k,')
+patch('int *ms, float samples[][6]', 'double pos[][5], int np, double att[][5], int na')
+patch("""    for (int j=0;j<4;j++) {
+        motion_push(&history.position,ms[j],samples[j]);
+        motion_push(&history.attitude,ms[j],samples[j]+2);
+    }""", """    for(int a=0;a<2;a++){
+        double (*data)[5]=a?att:pos;
+        for(int j=0;j<(a?na:np);j++){
+            float v[4];
+            for(int l=0;l<4;l++)v[l]=(float)data[j][l+1];
+            motion_push(a?&history.attitude:&history.position,(uint32_t)data[j][0],v);
+        }
+    }""")
+patch('assert(motion_lookup(&history,snapshot_us,&current));','''// Reference the last state available at snapshot time, as slam_bridge.c does.
+    int ip=np-1,ia=na-1;
+    while(ip>=0 && pos[ip][0]*1000>snapshot_us) --ip;
+    while(ia>=0 && att[ia][0]*1000>snapshot_us) --ia;
+    if(ip<0 || ia<0) return -1;
+    current.x=pos[ip][1]; current.y=pos[ip][2];
+    for(int l=0;l<4;l++) current.q[l]=att[ia][l+1];''')
+patch('if (motion_lookup(&history,us,&measured))','if(us>snapshot_us || snapshot_us-us>100000 || !motion_lookup(&history,us,&measured)) return 0;')
+patch('measured.x-current.x,measured.y-current.y);','''cosf(heading(current.q))*(measured.x-current.x)+sinf(heading(current.q))*(measured.y-current.y),
+         -sinf(heading(current.q))*(measured.x-current.x)+cosf(heading(current.q))*(measured.y-current.y));
+    return 1;''')
+code += '\nvoid raw_origin(float *out){out[0]=origin.x;out[1]=origin.y;}\n'
 Path('build').mkdir(exist_ok=True)
 Path('build/host.c').write_text(code)
 sources=[lib/x.strip() for x in (lib/'CMakeLists.txt').read_text().splitlines() if x.strip().endswith('.c')]

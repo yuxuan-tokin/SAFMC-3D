@@ -1,0 +1,191 @@
+{
+  "input_sha256": "496d84d8fafd8e27c1379be9f27116f628354110edd9b73bff4ff482e5f9516a",
+  "seed": 17,
+  "independent": {
+    "drones": [
+      {
+        "px4_rmse_m": 0.18033679122148086,
+        "slam_rmse_m": 0.1747613280383537,
+        "peer_constraints": 0,
+        "local_loops": 7,
+        "known_pct": 24.03395061728395,
+        "occupied_surface_rmse_m": 0.10185774393731684,
+        "occupied_within_15cm_pct": 79.0625,
+        "wall_coverage_15cm_pct": 27.387569479535117,
+        "false_free_pct": 0.14750229448013635
+      },
+      {
+        "px4_rmse_m": 0.2294486624421769,
+        "slam_rmse_m": 0.24926572724340704,
+        "peer_constraints": 0,
+        "local_loops": 2,
+        "known_pct": 22.017746913580247,
+        "occupied_surface_rmse_m": 0.0708434682414773,
+        "occupied_within_15cm_pct": 95.73934837092732,
+        "wall_coverage_15cm_pct": 21.980798383021728,
+        "false_free_pct": 0.021324992891669035
+      },
+      {
+        "px4_rmse_m": 0.10245060566395157,
+        "slam_rmse_m": 0.1615545727318982,
+        "peer_constraints": 0,
+        "local_loops": 13,
+        "known_pct": 24.041666666666668,
+        "occupied_surface_rmse_m": 0.1448485576426731,
+        "occupied_within_15cm_pct": 63.22674418604651,
+        "wall_coverage_15cm_pct": 23.85042950985346,
+        "false_free_pct": 0.062356416147029865
+      }
+    ],
+    "skipped_slots": [],
+    "rejected_sensor_frames": [
+      1,
+      0,
+      5
+    ],
+    "network": {}
+  },
+  "reliable": {
+    "drones": [
+      {
+        "px4_rmse_m": 0.18033679122148086,
+        "slam_rmse_m": 0.1747613280383537,
+        "peer_constraints": 0,
+        "local_loops": 7,
+        "known_pct": 53.41512345679013,
+        "occupied_surface_rmse_m": 0.10616191775560017,
+        "occupied_within_15cm_pct": 75.1696065128901,
+        "wall_coverage_15cm_pct": 52.75391611925214,
+        "false_free_pct": 0.14021726295902703
+      },
+      {
+        "px4_rmse_m": 0.2294486624421769,
+        "slam_rmse_m": 0.26474933172577486,
+        "peer_constraints": 3,
+        "local_loops": 2,
+        "known_pct": 53.43595679012346,
+        "occupied_surface_rmse_m": 0.10515587492595098,
+        "occupied_within_15cm_pct": 73.88926862611072,
+        "wall_coverage_15cm_pct": 52.7033855482567,
+        "false_free_pct": 0.33338250479421744
+      },
+      {
+        "px4_rmse_m": 0.10245060566395157,
+        "slam_rmse_m": 0.18453694845751203,
+        "peer_constraints": 3,
+        "local_loops": 13,
+        "known_pct": 53.33564814814815,
+        "occupied_surface_rmse_m": 0.1273769159811884,
+        "occupied_within_15cm_pct": 65.6964656964657,
+        "wall_coverage_15cm_pct": 45.932289034866095,
+        "false_free_pct": 0.3752955082742317
+      }
+    ],
+    "skipped_slots": [],
+    "rejected_sensor_frames": [
+      1,
+      0,
+      5
+    ],
+    "network": {
+      "total_sent": 14142,
+      "total_lost": 0,
+      "query_sent": 426,
+      "query_lost": 0,
+      "near_sent": 5296,
+      "near_lost": 0,
+      "reply_sent": 426,
+      "reply_lost": 0,
+      "retries": 0,
+      "token_sent": 2033,
+      "token_lost": 0,
+      "ack_sent": 6645,
+      "ack_lost": 0,
+      "scan_sent": 564,
+      "scan_lost": 0,
+      "pose_sent": 4048,
+      "pose_lost": 0,
+      "mid_sent": 4852,
+      "mid_lost": 0,
+      "far_sent": 3994,
+      "far_lost": 0,
+      "unique_scans_received": 282,
+      "eligible_deliveries": 282,
+      "recovery_gaps_ms": []
+    }
+  },
+  "lossy": {
+    "drones": [
+      {
+        "px4_rmse_m": 0.18033679122148086,
+        "slam_rmse_m": 0.1747613280383537,
+        "peer_constraints": 0,
+        "local_loops": 7,
+        "known_pct": 53.40200617283951,
+        "occupied_surface_rmse_m": 0.10254327317452833,
+        "occupied_within_15cm_pct": 76.74858223062382,
+        "wall_coverage_15cm_pct": 53.764527539161186,
+        "false_free_pct": 0.18337227529502234
+      },
+      {
+        "px4_rmse_m": 0.2294486624421769,
+        "slam_rmse_m": 0.26474933172577486,
+        "peer_constraints": 3,
+        "local_loops": 2,
+        "known_pct": 53.393518518518526,
+        "occupied_surface_rmse_m": 0.09910426858090128,
+        "occupied_within_15cm_pct": 77.96178343949045,
+        "wall_coverage_15cm_pct": 53.30975240020213,
+        "false_free_pct": 0.31347962382445144
+      },
+      {
+        "px4_rmse_m": 0.10245060566395157,
+        "slam_rmse_m": 0.18453662864215994,
+        "peer_constraints": 3,
+        "local_loops": 13,
+        "known_pct": 53.35493827160494,
+        "occupied_surface_rmse_m": 0.12703576425341423,
+        "occupied_within_15cm_pct": 65.9090909090909,
+        "wall_coverage_15cm_pct": 46.033350176857,
+        "false_free_pct": 0.38554715197352873
+      }
+    ],
+    "skipped_slots": [],
+    "rejected_sensor_frames": [
+      1,
+      0,
+      5
+    ],
+    "network": {
+      "total_sent": 11451,
+      "total_lost": 823,
+      "query_sent": 434,
+      "query_lost": 31,
+      "near_sent": 4846,
+      "near_lost": 78,
+      "reply_sent": 403,
+      "reply_lost": 24,
+      "retries": 736,
+      "token_sent": 1610,
+      "token_lost": 115,
+      "ack_sent": 5103,
+      "ack_lost": 360,
+      "scan_sent": 657,
+      "scan_lost": 48,
+      "pose_sent": 3244,
+      "pose_lost": 245,
+      "mid_sent": 3598,
+      "mid_lost": 271,
+      "far_sent": 3007,
+      "far_lost": 474,
+      "token_ack_timeouts": 8,
+      "verification_queries": 8,
+      "confirmed_received": 6,
+      "offline_skips": 4,
+      "unanswered": 2,
+      "unique_scans_received": 282,
+      "eligible_deliveries": 282,
+      "recovery_gaps_ms": []
+    }
+  }
+}

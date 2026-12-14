@@ -5,6 +5,12 @@ base=Path(sys.argv[1])
 arena=json.loads(gzip.decompress(Path('data/'+sys.argv[2]+'.gz').read_bytes()))
 tree=E.parse(base/'Tools/simulation/gz/worlds/default.sdf')
 world=tree.find('world')
+# Give the virtual IMUs and MAVLink streams CPU headroom on a laptop.
+world.find('physics/real_time_factor').text='0.6'
+world.find('physics/real_time_update_rate').text='150'
+for plugin in world.findall('plugin'):
+    if plugin.get('name').split('::')[-1] in ('NavSat','Sensors'):
+        world.remove(plugin)
 def solid(i,x,y,z,shape):
     world.append(E.fromstring(f"""<model name="arena_{i}"><static>true</static>
     <pose>{x} {y} {z} 0 0 0</pose><link name="body">

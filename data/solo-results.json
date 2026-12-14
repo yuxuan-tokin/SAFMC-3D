@@ -1,0 +1,24 @@
+{
+  "input_sha256": "c919a47821e92bc81eae8fbdba6dacf508db54abe83e06481e04abb10e083a3a",
+  "seed": 17,
+  "independent": {
+    "drones": [
+      {
+        "px4_rmse_m": 0.19342380954146057,
+        "slam_rmse_m": 0.20695083579526408,
+        "peer_constraints": 0,
+        "local_loops": 8,
+        "known_pct": 24.11882716049383,
+        "occupied_surface_rmse_m": 0.050624794542646866,
+        "occupied_within_15cm_pct": 99.11242603550295,
+        "wall_coverage_15cm_pct": 30.217281455280443,
+        "false_free_pct": 0.13733568765940748
+      }
+    ],
+    "skipped_slots": [],
+    "rejected_sensor_frames": [
+      1
+    ],
+    "network": {}
+  }
+}

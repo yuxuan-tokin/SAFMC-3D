@@ -3,12 +3,12 @@
 <title>SAFMC · Flight lab</title><link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head>
 <body><header><b><i>◈</i> SAFMC <small>/ FLIGHT LAB</small></b>
-<select id="source" aria-label="Source"><option value="17">Arena 17</option><option value="42">Arena 42</option><option value="83">Arena 83</option><option value="solo">PX4 · Solo</option><option value="swarm">PX4 · Swarm</option><option value="live">Gazebo live</option><option value="record">Last local run</option></select>
+<select id="source" aria-label="Source"><option value="17">Arena 17</option><option value="42">Arena 42</option><option value="83">Arena 83</option><option value="solo">Indoor PX4 · Solo</option><option value="swarm" selected>Indoor PX4 · Swarm</option><option value="live">Gazebo live</option><option value="record">Last local run</option></select>
 <select id="mode" aria-label="Sharing"><option value="lossy">Distance loss</option><option value="reliable">Reliable</option><option value="independent">Independent</option></select>
 <span id="status">Loading…</span></header>
 <main><section id="view"><div class="tools"><button id="reset">Orbit</button><button id="top">Top</button><button id="follow">Follow</button>
 <select id="rays" aria-label="Rays"><option value="one">Selected ToF</option><option value="all">All 1,536 rays</option><option value="off">Hide rays</option></select></div>
-<div class="key"><span>● True path</span><span>● SLAM nodes</span><span>● Peer cells</span><span>● Token</span></div></section>
+<div class="key"><span>● True path</span><span>● SLAM nodes</span><span>● Peer cells</span><span id="rawKey" style="color:#65baff">● PX4</span><span style="color:#ffda68">● Token</span></div></section>
 <aside><div class="row"><strong>Inspector</strong><select id="id" aria-label="Drone"><option value="0">Drone 0</option><option value="1">Drone 1</option><option value="2">Drone 2</option></select></div>
 <div id="stats"></div>
 <div class="row"><strong>Occupancy</strong><small id="pgo"></small></div>
