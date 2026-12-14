@@ -3,7 +3,7 @@ import sys, os, gzip, json, base64, shutil, ctypes as C
 from pathlib import Path
 import numpy as np
 root=Path(__file__).resolve().parent
-src=Path(sys.argv[1]).resolve()/'experiments/swarm'
+src=root/'lightweight'
 sys.path.insert(0,str(src))
 import simulate as sim
 from network import Network
@@ -12,7 +12,7 @@ out.mkdir(exist_ok=True)
 (root/'build/build').mkdir(parents=True,exist_ok=True)
 os.chdir(root/'build')
 shutil.copyfile(src/'build/host.dll','build/host.dll')
-runtime=os.add_dll_directory(str(Path.home()/'miniforge3/envs/cde1302-laptop/Library/bin'))
+runtime=os.add_dll_directory(str(Path.home()/'miniforge3/envs/cde1302-laptop/Library/bin')) if os.name=='nt' and (Path.home()/'miniforge3/envs/cde1302-laptop/Library/bin').is_dir() else None
 libs=[sim.library(i) for i in range(3)]
 sim.networks={}
 class Log(Network):

@@ -2,8 +2,7 @@
 from pathlib import Path
 import base64, ctypes as C, gzip, hashlib, json, os, sys, random, math
 import numpy as np
-src=Path(os.getenv('SAFMC_HOME',Path.home()/'SAFMC-core'))
-sys.path.insert(0,str(src/'experiments/swarm'))
+sys.path.insert(0,str(Path(__file__).resolve().parent/'lightweight'))
 import simulate as sim
 from network import Network
 from score import reference,score

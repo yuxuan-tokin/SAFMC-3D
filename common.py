@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import distance_transform_edt
 
-sys.path.insert(0, str(Path(os.getenv('SAFMC_HOME', Path.home()/'SAFMC-core'))/'experiments/swarm'))
+sys.path.insert(0, str(Path(__file__).resolve().parent/'lightweight'))
 from score import reference
 
 root = Path(sys.argv[1] if len(sys.argv)>1 else 'data')

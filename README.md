@@ -5,6 +5,45 @@ The bundled sessions play locally without running Gazebo or PX4.
 
 ![Arena 17 with three drones, selected ToF rays, and a peer map](preview.png)
 
+## Experiment directory
+
+This repository owns both simulators, their shared radio and scoring code,
+inputs, viewer and results. The [firmware repository](https://github.com/yuxuan-tokin/SAFMC_SWARM_SLAM)
+owns the C algorithms and ESP32-S3 integration. Both simulators compile
+the same motion history, projector, ICP, pose graph, occupancy and peer code.
+The PC bindings and simulated radio replace hardware acquisition and UDP tasks.
+
+| Experiment | Setup and question | Result |
+|---|---|---|
+| [Lightweight](lightweight/README.md) | Three scripted routes in each of arenas 17, 42 and 83. Compare independent, reliable and distance-loss mapping. | [Nine runs](lightweight/results.json). Sharing raised known area from 23–24% to 53–55%. Surface error fell on seed 17 only. |
+| [Gazebo solo](data/solo-results.json) | One X500 with PX4 in arena 17. Check local SLAM without peers. | PX4 21.27 cm vs SLAM 22.38 cm trajectory RMSE. Surface RMSE 8.96 cm, known area 24.00%. |
+| [Gazebo swarm](#arena-17-indoor-results) | One three-drone flight in arena 17 replayed seven ways. Compare mapping, peer ICP and packet loss. | [Seven runs](data/results.json). Map sharing doubled known area. N2 required six token recoveries. |
+| [Diagnostics](diagnostics/README.md) | Change motion inputs, depth noise, PGO weights or simulator timing. Inspect individual constraints. | The heading weights affected accuracy. The slower flight completed without a logged offboard loss. |
+
+The viewer has **17 bundled replays**. Modes on the same input are paired
+comparisons. The three lightweight seeds vary geometry and noise together.
+Only the Gazebo runs use PX4 SITL. The simulator generates virtual ToF
+measurements in both cases. The browser draws recorded results.
+
+- [lightweight/](lightweight/) contains the Python simulator, C host bindings,
+  shared arena, routing, network and scoring modules, videos and metrics.
+- [world.py](world.py), [bridge.py](bridge.py) and [launch.sh](launch.sh)
+  generate and fly Gazebo scenes. [build_host.py](build_host.py) adapts the
+  local host bindings for variable height, yaw and telemetry timestamps.
+- [replay.py](replay.py) runs the comparisons. [data/](data/) holds recorded
+  inputs and viewer sessions. Generated sessions go into the ignored
+  `live/` folder. [common.py](common.py) compares matched surfaces.
+
+## Token passing
+
+The ring tracks the most recent reported recipient or recovery. It can
+stay visible while nobody holds the token. In the default lossy swarm
+replay, D1 held the token for 18.475 s over 471 intervals. D2 held it
+for 26.440 s over 467 intervals. Both sent 94 unique scan deliveries,
+as did D0. See [timing and retries](diagnostics/README.md#token-timing)
+for all three network conditions and the difference between display time
+and ownership.
+
 ## Open the viewer
 
 Install Node.js with npm and Python 3.10 or later. On Windows double-click
@@ -50,7 +89,10 @@ bash setup.sh
 
 The setup creates ~/SAFMC-115 and ~/SAFMC-core unless already present.
 For a private core checkout, authenticate Git first or set SAFMC_HOME to
-a local copy of [the matching SAFMC source](https://github.com/yuxuan-tokin/SAFMC_SWARM_SLAM/tree/71f47ad395a135da9c45518c968b06211f3b54af).
+a local copy of [the matching SAFMC source](https://github.com/yuxuan-tokin/SAFMC_SWARM_SLAM/tree/37cec6443b1e01854f26dd7dc82a1269c1bb8c54).
+New core clones use the linked revision. Existing checkouts are reused as-is.
+The recorded results came from core 71f47ad. The migration changed documentation
+and moved experiment files without changing the compiled SLAM sources.
 Use PX4_HOME to override the PX4 directory. Use a dedicated
 checkout because setup patches its Gazebo bridge and x500 startup profile.
 Set SAFMC_ENV to reuse a Python virtual environment or leave it unset to
@@ -76,14 +118,21 @@ recording if resource use is high.
 
 ## How the recordings are made
 
-The lightweight runs use the existing SAFMC host experiment, including
-synthetic PX4 errors, 3D raycasting and the C mapping code. To regenerate
-them on Windows, build the matching SAFMC experiment with its run.ps1,
-then run `python export.py PATH_TO_SAFMC_SWARM_SLAM` here. The ray overlay
+See the [lightweight setup and seed results](lightweight/README.md). Run
+`python export.py` at this repository root after the lightweight build. The ray overlay
 is resampled from the noiseless geometry at 15 Hz. SLAM uses the original
 noisy, staggered sensor frames.
 
 ### Indoor simulation
+
+The [arena and route description](lightweight/README.md) also applies here.
+Gazebo follows the same waypoints through PX4 position commands. Actual
+motion can deviate from them. The solo input is [solo-input.npz](data/solo-input.npz).
+The seven swarm modes share [swarm-input.npz](data/swarm-input.npz).
+The original swarm recording predates the slower timing defaults. A fresh
+three-drone flight runs the seven comparisons at completion. The live
+preview shows distance-dependent loss. The viewer's named swarm modes load
+the bundled input's results, while Last local run loads the local preview.
 
 PX4 flies position setpoints. Sensor observations flow into the estimator,
 and its position and quaternion feed mapping. No map correction reaches
@@ -150,7 +199,11 @@ shares interference windows in both directions. The mean quiet interval is
 has a 90% chance of loss. Otherwise the usual distance model applies.
 These are stress-test assumptions. The viewer shows affected pairs during
 each window. See `burst.network` in [results](data/results.json) for counts.
-The six-mode comparisons below exclude N2.
+The N2 flight lost 65 of the 72 packets sent during bursts and 427 of
+6,330 overall. All 282 eligible scan deliveries arrived, despite six
+recoveries with gaps of about six seconds. N1 lost 823 of 11,451 with no
+leader recoveries. Different traffic totals reflect the stalled turns.
+This comparison does not hold the total loss rate constant.
 
 ### Arena 17 indoor results
 
@@ -172,12 +225,13 @@ also marked more true obstacles as free, so no single mode won every metric.
 | Full · reliable | 20.68 cm | 11.22 cm | 53.52% | 50.94% | 0.201% |
 | Map only · lossy | 19.04 cm | 9.45 cm | 53.38% | 54.71% | 0.278% |
 | Full · lossy | 20.68 cm | 10.96 cm | 53.50% | 51.74% | 0.206% |
+| Full · burst loss (N2) | 17.78 cm | 9.39 cm | 53.53% | 56.32% | 0.264% |
 
 PX4 only projects scans at raw PX4 poses without optimization. Independent
 runs local ICP and PGO. Map only adds peer scans and pose updates to the
 occupancy grid while keeping optimization local. Full also matches scans
 from lower-ID peers. Map only and Full use identical packet schedules within
-each network condition. The two Full runs each had six peer constraints
+each network condition. The reliable and distance-loss Full runs each had six peer constraints
 in the final solve.
 
 Each entry averages three per-drone scores. Trajectory RMSE compares the
@@ -204,18 +258,18 @@ spurious obstacles. Read them alongside coverage and false-free rates.
 | 50 cm | 16.18 cm | 12.99 cm | 13.78 cm | 13.68 cm |
 
 [Matched scores](data/common.json) include this four-mode audit and a
-separate six-mode comparison. Adding modes changes which cells qualify.
+separate six-mode comparison. Both exclude N2. Adding modes changes which cells qualify.
 
 All sharing runs received 282 of 282 eligible scan deliveries (47 nodes ×
 6 directed links, with the final node outside the exchange window).
-Each lossy run dropped 823 of 11,451 datagrams, including 115 tokens,
+Each distance-only lossy run dropped 823 of 11,451 datagrams, including 115 tokens,
 and made 736 retries. See [per-drone results](data/results.json)
 and [separate solo flight](data/solo-results.json).
 
 All three PX4 logs showed range and flow aiding in 72/72 status samples.
 Drone 0 logged a gyro sample gap in optical flow. Drones 1 and 2 briefly
 entered failsafe at 64.18 s (two logged samples each) before returning
-to offboard control. The cause was not isolated. The replay retained that
+to offboard control. The logged trigger was loss of the offboard control stream. The underlying delay remains unexplained. See the [follow-up](diagnostics/README.md). The replay retained that
 motion in every mode. Timing checks rejected 1, 0 and 5 sensor frames
 respectively, with no skipped graph slots. Peak absolute roll or pitch
 was 5.8°, so this run does not stress large tilts.

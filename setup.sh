@@ -6,7 +6,7 @@ px=${PX4_HOME:-$HOME/SAFMC-115}
 core=${SAFMC_HOME:-$HOME/SAFMC-core}
 if [ ! -d "$core" ]; then
  git clone https://github.com/yuxuan-tokin/SAFMC_SWARM_SLAM.git "$core"
- git -C "$core" checkout --detach 71f47ad395a135da9c45518c968b06211f3b54af
+ git -C "$core" checkout --detach 37cec6443b1e01854f26dd7dc82a1269c1bb8c54
 fi
 if [ ! -d "$px" ]; then
  git clone --depth=1 -b v1.15.4 https://github.com/PX4/PX4-Autopilot.git "$px"

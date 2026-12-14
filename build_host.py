@@ -3,7 +3,7 @@ from pathlib import Path
 import os, subprocess
 src=Path(os.getenv("SAFMC_HOME",Path.home()/'SAFMC-core'))
 lib=src/'components/nanoslam'
-sim=src/'experiments/swarm'
+sim=Path(__file__).resolve().parent/'lightweight'
 code=(sim/'host.c').read_text()
 def patch(old,new):
     global code

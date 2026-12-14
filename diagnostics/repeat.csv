@@ -1,0 +1,7 @@
+input,drone,raw_cm,slam_cm,surface_cm,loops
+baseline,0,18.773,16.482,8.531,9
+baseline,1,25.402,21.38,6.753,2
+baseline,2,18.305,21.136,15.174,13
+weights D,0,18.773,16.907,13.755,9
+weights D,1,25.402,17.552,5.799,2
+weights D,2,18.305,9.707,7.214,12

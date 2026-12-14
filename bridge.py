@@ -6,8 +6,7 @@ from scipy.spatial.transform import Rotation
 from pymavlink import mavutil as mav
 from gz.transport13 import Node
 from gz.msgs10.pose_v_pb2 import Pose_V
-src=Path(os.getenv('SAFMC_HOME',Path.home()/'SAFMC-core'))
-sys.path.insert(0,str(src/'experiments/swarm'))
+sys.path.insert(0,str(Path(__file__).resolve().parent/'lightweight'))
 import simulate as sim
 
 seed,count=map(int,sys.argv[1:])
