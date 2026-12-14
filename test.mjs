@@ -24,10 +24,15 @@ for(let [src,n] of [['solo',1],['swarm',3]]){
  await p.waitForFunction(()=>document.querySelector('#pgo').textContent.startsWith('48 nodes'))
  console.log(src, await p.locator('#pgo').innerText(),await p.locator('#net').innerText())
 }
-for(let mode of ['reliable','lossy','map-only','map-lossy']){
+for(let mode of ['reliable','lossy','map-only','map-lossy','burst']){
  await p.selectOption('#mode',mode)
  await p.waitForFunction(m=>document.querySelector('#status').textContent.includes('REPLAY')&&document.querySelector('#net').textContent.includes('peer scans')&&(['reliable','map-only'].includes(m))===document.querySelector('#net').textContent.includes('· 0/'),mode)
 }
+for(const [time,active] of [[4.1,true],[4.6,false]]){
+ await p.locator('#time').evaluate((el,t)=>{el.value=t;el.dispatchEvent(new Event('input'))},time)
+ await p.waitForFunction(on=>document.querySelector('#net').textContent.includes('Burst D1↔D2')===on,active)
+}
+await p.locator('#time').evaluate(el=>{el.value=72;el.dispatchEvent(new Event('input'))})
 await p.selectOption('#mode','px4')
 await p.waitForFunction(()=>document.querySelector('#pgo').textContent.endsWith('· 0 PGO')&&document.querySelector('#net').textContent==='No peer network')
 await p.selectOption('#source','17')

@@ -150,7 +150,7 @@ async function load(){
  play(false);live=src==='live'
  $('mode').disabled=live||['record','solo'].includes(src)
  for(const option of $('mode').options){
-   option.hidden=src!=='swarm'&&['px4','map-only','map-lossy'].includes(option.value)
+   option.hidden=src!=='swarm'&&['px4','map-only','map-lossy','burst'].includes(option.value)
    if(option.hidden&&option.selected)$('mode').value='independent'
  }
  if(src==='solo')$('mode').value='independent'
@@ -222,8 +222,10 @@ function draw(){
    const speed=Math.hypot(...p.slice(0,3).map((x,j)=>x-prev[j]))*hz
    const values=[h.toFixed(2)+' m',speed.toFixed(2)+' m/s',event?'D'+event[1]:'—',...[r,b,y].map(x=>(x*180/pi).toFixed(1)+'°')]
    $('stats').innerHTML=['Height','Speed','Token','Roll','Pitch','Yaw'].map((l,j)=>'<div><small>'+l+'</small>'+values[j]+'</div>').join('')
+   const bursts=(run.bursts||[]).filter(([a,b])=>a<=t*1000&&t*1000<b)
    const [sent,lost,received,recoveries]=run.network[k]||[0,0,0,0]
    $('net').textContent=event?'G'+event[2]+' · Round '+event[3]+' · '+recoveries+' recoveries · '+lost+'/'+sent+' packets lost · '+received+' peer scans':'No peer network'
+   if(bursts.length)$('net').textContent='Burst '+bursts.map(([a,b,i,j])=>'D'+i+'↔D'+j).join(', ')+' · '+$('net').textContent
   }
  }
  lastKey=key;lastFrame=frame

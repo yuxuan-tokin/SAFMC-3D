@@ -374,5 +374,90 @@
       5
     ],
     "network": {}
+  },
+  "burst": {
+    "drones": [
+      {
+        "px4_rmse_m": 0.18033679122148086,
+        "slam_rmse_m": 0.14816569989511996,
+        "peer_constraints": 0,
+        "local_loops": 9,
+        "known_pct": 53.441358024691354,
+        "occupied_surface_rmse_m": 0.09131317121913596,
+        "occupied_within_15cm_pct": 81.26984126984127,
+        "wall_coverage_15cm_pct": 57.55432036382011,
+        "false_free_pct": 0.19945335007756518
+      },
+      {
+        "px4_rmse_m": 0.2294486624421769,
+        "slam_rmse_m": 0.2667281946883272,
+        "peer_constraints": 3,
+        "local_loops": 1,
+        "known_pct": 53.63503086419753,
+        "occupied_surface_rmse_m": 0.09237640104972412,
+        "occupied_within_15cm_pct": 81.34920634920636,
+        "wall_coverage_15cm_pct": 57.40272865083376,
+        "false_free_pct": 0.3044162414153149
+      },
+      {
+        "px4_rmse_m": 0.10245060566395157,
+        "slam_rmse_m": 0.1186164327790052,
+        "peer_constraints": 3,
+        "local_loops": 13,
+        "known_pct": 53.527006172839506,
+        "occupied_surface_rmse_m": 0.09805937849706141,
+        "occupied_within_15cm_pct": 77.54010695187165,
+        "wall_coverage_15cm_pct": 54.01718039413845,
+        "false_free_pct": 0.287292817679558
+      }
+    ],
+    "skipped_slots": [],
+    "rejected_sensor_frames": [
+      1,
+      0,
+      5
+    ],
+    "network": {
+      "total_sent": 6330,
+      "total_lost": 427,
+      "query_sent": 435,
+      "query_lost": 37,
+      "near_sent": 3249,
+      "near_lost": 68,
+      "reply_sent": 398,
+      "reply_lost": 34,
+      "retries": 325,
+      "token_sent": 727,
+      "token_lost": 51,
+      "ack_sent": 2643,
+      "ack_lost": 145,
+      "scan_sent": 685,
+      "scan_lost": 61,
+      "pose_sent": 1442,
+      "pose_lost": 99,
+      "burst_sent": 72,
+      "burst_lost": 65,
+      "failed_token_transfers": 7,
+      "verification_queries": 9,
+      "unanswered": 7,
+      "recoveries": 6,
+      "mid_sent": 1913,
+      "mid_lost": 134,
+      "far_sent": 1168,
+      "far_lost": 225,
+      "token_ack_timeouts": 2,
+      "confirmed_negative": 2,
+      "confirmed_skips": 1,
+      "unique_scans_received": 282,
+      "eligible_deliveries": 282,
+      "recovery_gaps_ms": [
+        6061,
+        6090,
+        5957,
+        5935,
+        6043,
+        6072
+      ]
+    }
   }
 }

@@ -15,7 +15,7 @@ def check(w,a):
 for seed in ('17','42','83'):
     for mode in ('independent','reliable','lossy'):check(read(seed),read(seed+'-'+mode))
 check(*read('solo'))
-modes=('independent','reliable','lossy','map-only','map-lossy','px4')
+modes=('independent','reliable','lossy','map-only','map-lossy','px4','burst')
 runs=[read('swarm-'+mode) for mode in modes]
 for w,a in runs:
     check(w,a)
@@ -33,10 +33,14 @@ assert runs[5][1]['paths'][-1]==runs[5][1]['raw'] and not runs[5][1]['network']
 assert not any(any(row) for row in runs[5][1]['commits'])
 for mode in modes:
     result=report[mode]
-    assert any(d['peer_constraints'] for d in result['drones']) == (mode in ('reliable','lossy'))
+    assert any(d['peer_constraints'] for d in result['drones']) == (mode in ('reliable','lossy','burst'))
     assert result['skipped_slots']==[] and len(result['drones'])==3
     assert result['rejected_sensor_frames']==report['independent']['rejected_sensor_frames']
     assert [d['px4_rmse_m'] for d in result['drones']]==[d['px4_rmse_m'] for d in report['independent']['drones']]
+assert all(100<=b-a<=500 and i<j for a,b,i,j in runs[-1][1]['bursts'])
+net=report['burst']['network']
+assert 0<net['burst_lost']<=net['burst_sent']<=net['total_sent']
+assert runs[-1][1]['network'][-1][:2]==[net['total_sent'],net['total_lost']]
 for prefix,count in [('solo-',1),('',3)]:
     logs=json.loads((data/(prefix+'audit.json')).read_text())
     assert len(logs)==count

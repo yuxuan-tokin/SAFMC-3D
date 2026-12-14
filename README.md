@@ -12,7 +12,7 @@ Install Node.js with npm and Python 3.10 or later. On Windows double-click
 The launcher opens a loopback-only browser tab. Keep its terminal open.
 No online map service or external graphics CDN is needed after setup.
 
-- Select **Indoor PX4 · Swarm** to compare six mapping modes on one recorded three-drone flight in arena 17. **Indoor PX4 · Solo**
+- Select **Indoor PX4 · Swarm** to compare seven mapping modes on one recorded three-drone flight in arena 17. **Indoor PX4 · Solo**
   shows a separate single-vehicle check. Blue traces PX4 estimates at the nodes.
 - Select **Arena 17**, **42** or **83** for the lightweight simulator.
   Choose independent, reliable sharing or distance-dependent loss.
@@ -34,7 +34,7 @@ No online map service or external graphics CDN is needed after setup.
 
 ## Headless PX4 and Gazebo
 
-Gazebo targets 0.6× real time to give sensors CPU headroom. The live backend runs locally in Ubuntu 24.04 under WSL2. It uses PX4
+Gazebo targets 0.35× real time to give sensors CPU headroom. The live backend runs locally in Ubuntu 24.04 under WSL2. It uses PX4
 v1.15.4 SITL, Gazebo Harmonic, the stock x500, and Python Gazebo transport
 13 and msgs 10. Prepare the [PX4 Ubuntu build prerequisites](https://docs.px4.io/v1.15/en/dev_setup/dev_env_linux_ubuntu.html)
 including GCC, CMake, Git, python3-venv and the Gazebo development packages.
@@ -65,7 +65,7 @@ bash launch.sh 17 3
 ```
 
 Seeds 42 and 83 are also available. Choose **Gazebo live** after takeoff.
-The backend writes a growing local session every two simulated seconds.
+The backend writes a growing local session every ten simulated seconds.
 The live preview interpolates between periodic updates. A slower simulation can cause pauses. Use **Last local run** for smooth
 playback after the run. Run only one experiment at a time. A new run
 overwrites live/session.gz. The bridge stops after 72 simulated seconds
@@ -131,7 +131,7 @@ eight sensors at a common rendering pose.
 each PX4 ULog and replays live/raw.npz. To repeat the mapping without flight,
 activate the simulation environment and run `python replay.py live/raw.npz`.
 The input contains truth for evaluation and radio distance, noisy depths and
-status, per-sensor timestamps and separate PX4 histories. The six swarm modes
+status, per-sensor timestamps and separate PX4 histories. The seven swarm modes
 restart SLAM and the simulated network. The core C code handles projection,
 graph optimization, token state and occupancy. Python schedules the
 packets. Each datagram has independent loss probability
@@ -140,6 +140,17 @@ There is no real Wi-Fi traffic, camera processing or simultaneous token
 circulation in this test. The output includes individual .gz sessions,
 results.json and audit.json. The 3D SLAM and PX4 paths use nominal height
 1 m because the map is horizontal.
+
+### N2 burst loss
+
+In **Indoor PX4 · Swarm**, choose **Full · burst loss (N2)**. Each pair
+shares interference windows in both directions. The mean quiet interval is
+10 simulated seconds (exponential), followed by a uniformly sampled
+100–500 ms burst. During a burst every packet, including retries and ACKs,
+has a 90% chance of loss. Otherwise the usual distance model applies.
+These are stress-test assumptions. The viewer shows affected pairs during
+each window. See `burst.network` in [results](data/results.json) for counts.
+The six-mode comparisons below exclude N2.
 
 ### Arena 17 indoor results
 

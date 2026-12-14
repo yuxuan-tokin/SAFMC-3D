@@ -1,6 +1,6 @@
 """Record virtual sensor measurements once. Each mode runs with new C graphs and radio state."""
 from pathlib import Path
-import base64, ctypes as C, gzip, hashlib, json, os, sys
+import base64, ctypes as C, gzip, hashlib, json, os, sys, random, math
 import numpy as np
 src=Path(os.getenv('SAFMC_HOME',Path.home()/'SAFMC-core'))
 sys.path.insert(0,str(src/'experiments/swarm'))
@@ -8,7 +8,7 @@ import simulate as sim
 from network import Network
 from score import reference,score
 
-MODES = ['independent','reliable','lossy','map-only','map-lossy','px4']
+MODES = ['independent','reliable','lossy','map-only','map-lossy','px4','burst']
 
 class Radio(Network):
     def turns(self):
@@ -27,6 +27,36 @@ class Radio(Network):
             self.outage=None
 
         return super().send(i,j,kind)
+
+class BurstRadio(Radio):
+    """N2: a shared interference interval in both directions of a pair."""
+    def __init__(self,libs,tracks,seed):
+        super().__init__(libs,tracks,seed,True)
+        # Generate windows independently of packet traffic and retry timing.
+        rng=random.Random(seed+8000)
+        self.windows=[]
+        for i,j in self.pairs:
+            if i>=j:continue
+            end=0
+            while True:
+                start=end+max(1,round(rng.expovariate(1/10000)))
+                if start>=72000:break
+                end=start+rng.randint(100,500)
+                self.windows.append([start,end,i,j])
+        self.windows.sort()
+
+    def send(self,i,j,kind):
+        if not any(a<=self.now<b and x==min(i,j) and y==max(i,j)
+                   for a,b,x,y in self.windows):
+            return super().send(i,j,kind)
+        frame=min(self.now*24//1000,self.tracks.shape[1]-1)
+        d=math.dist(self.tracks[i,frame],self.tracks[j,frame])
+        band='near' if d<5 else 'mid' if d<10 else 'far'
+        lost=self.rng.random()<0.90
+        for key in ('total',kind,band,'burst'):
+            self.stats[key+'_sent']+=1
+            self.stats[key+'_lost']+=int(lost)
+        return not lost
 
 def b64(x):return base64.b64encode(x).decode()
 def window(track,t):
@@ -50,15 +80,19 @@ class Experiment:
         self.libs=libs or load_libs(count)
         for i,lib in enumerate(self.libs):
             assert lib.initialize(i)==1436
-            lib.enable_peer_icp(int(mode in ('reliable','lossy')))
+            lib.enable_peer_icp(int(mode in ('reliable','lossy','burst')))
         self.truth=np.zeros((count,1080,6))
         self.depth=np.empty((count,1081,8,64),np.int16)
         self.status=np.empty(self.depth.shape,'u1')
         self.rays=np.empty((count,1080,8,64),np.int16)
         self.tracks=np.zeros((count,1800,3))
-        self.radio=Radio(self.libs,self.tracks,radio_seed,mode in ('lossy','map-lossy')) if mode not in ('independent','px4') else None
+        if mode=='burst':
+            self.radio=BurstRadio(self.libs,self.tracks,radio_seed)
+        else:
+            self.radio=Radio(self.libs,self.tracks,radio_seed,mode in ('lossy','map-lossy')) if mode not in ('independent','px4') else None
         self.cells=bytearray()
         self.run=dict(raw=[],times=[],paths=[],network=[],commits=[],events=[],mode=mode)
+        if mode=="burst":self.run["bursts"]=self.radio.windows
         if self.radio:
             self.radio.tokens=self.run['events']
             self.radio.tokens.append([0,0,1,1])
