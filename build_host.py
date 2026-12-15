@@ -2,6 +2,9 @@
 from pathlib import Path
 import os, subprocess
 src=Path(os.getenv("SAFMC_HOME",Path.home()/'SAFMC-core'))
+pin=(Path(__file__).resolve().parent/'firmware-revision.txt').read_text().strip()
+if subprocess.check_output(['git','-C',src,'rev-parse','HEAD'],text=True).strip()!=pin:
+    raise SystemExit(f'Set SAFMC_HOME to the pinned firmware at {pin}')
 lib=src/'components/nanoslam'
 sim=Path(__file__).resolve().parent/'lightweight'
 code=(sim/'host.c').read_text()
@@ -61,4 +64,4 @@ code += '\nvoid raw_origin(float *out){out[0]=origin.x;out[1]=origin.y;}\n'
 Path('build').mkdir(exist_ok=True)
 Path('build/host.c').write_text(code)
 sources=[lib/x.strip() for x in (lib/'CMakeLists.txt').read_text().splitlines() if x.strip().endswith('.c')]
-subprocess.run(['gcc','-shared','-fPIC','-O2','-I'+str(lib),'-I'+str(lib/'icp'),'-I'+str(lib/'ls-slam'),'-I'+str(src/'main'),'build/host.c',src/'main/motion_history.c',*sources,'-lm','-o','build/host.dll'],check=True)
+subprocess.run(['gcc','-shared','-fPIC','-O2','-I'+str(lib),'-I'+str(lib/'icp'),'-I'+str(lib/'ls-slam'),'-I'+str(src/'main'),'build/host.c',src/'main/motion_history.c',*sources,*(['-static','-lwinpthread'] if os.name=='nt' else []),'-lm','-o','build/host.dll'],check=True)

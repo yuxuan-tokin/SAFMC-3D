@@ -5,7 +5,7 @@
     "drones": [
       {
         "px4_rmse_m": 0.18033679122148086,
-        "slam_rmse_m": 0.14816569989511996,
+        "slam_rmse_m": 0.14816558046667888,
         "peer_constraints": 0,
         "local_loops": 9,
         "known_pct": 24.15817901234568,
@@ -16,7 +16,7 @@
       },
       {
         "px4_rmse_m": 0.2294486624421769,
-        "slam_rmse_m": 0.24234172547977598,
+        "slam_rmse_m": 0.24234169947890888,
         "peer_constraints": 0,
         "local_loops": 2,
         "known_pct": 22.000771604938272,
@@ -27,7 +27,7 @@
       },
       {
         "px4_rmse_m": 0.10245060566395157,
-        "slam_rmse_m": 0.1807322424840509,
+        "slam_rmse_m": 0.18073165058927243,
         "peer_constraints": 0,
         "local_loops": 13,
         "known_pct": 24.03935185185185,
@@ -49,36 +49,36 @@
     "drones": [
       {
         "px4_rmse_m": 0.18033679122148086,
-        "slam_rmse_m": 0.14816569989511996,
+        "slam_rmse_m": 0.14816558046667888,
         "peer_constraints": 0,
         "local_loops": 9,
-        "known_pct": 53.50925925925926,
-        "occupied_surface_rmse_m": 0.10190685347051257,
-        "occupied_within_15cm_pct": 77.54409769335142,
+        "known_pct": 53.58101851851852,
+        "occupied_surface_rmse_m": 0.10226183546757452,
+        "occupied_within_15cm_pct": 77.61904761904762,
         "wall_coverage_15cm_pct": 53.51187468418394,
-        "false_free_pct": 0.13259863865397647
+        "false_free_pct": 0.13240940989539657
       },
       {
         "px4_rmse_m": 0.2294486624421769,
-        "slam_rmse_m": 0.2698610205189945,
+        "slam_rmse_m": 0.2688768666207505,
         "peer_constraints": 3,
-        "local_loops": 1,
-        "known_pct": 53.574074074074076,
-        "occupied_surface_rmse_m": 0.10188496491183244,
-        "occupied_within_15cm_pct": 79.18088737201366,
+        "local_loops": 2,
+        "known_pct": 53.58873456790123,
+        "occupied_surface_rmse_m": 0.10253655789262363,
+        "occupied_within_15cm_pct": 78.07560137457045,
         "wall_coverage_15cm_pct": 54.01718039413845,
-        "false_free_pct": 0.21775273294392866
+        "false_free_pct": 0.21618918759927055
       },
       {
         "px4_rmse_m": 0.10245060566395157,
-        "slam_rmse_m": 0.20246258680173215,
+        "slam_rmse_m": 0.20246281212210043,
         "peer_constraints": 3,
         "local_loops": 13,
-        "known_pct": 53.48456790123457,
-        "occupied_surface_rmse_m": 0.13282958277786555,
-        "occupied_within_15cm_pct": 63.711911357340725,
+        "known_pct": 53.53240740740741,
+        "occupied_surface_rmse_m": 0.133060685539198,
+        "occupied_within_15cm_pct": 63.97774687065368,
         "wall_coverage_15cm_pct": 45.275391611925215,
-        "false_free_pct": 0.2534181989627534
+        "false_free_pct": 0.25169267000294376
       }
     ],
     "skipped_slots": [],
@@ -118,36 +118,36 @@
     "drones": [
       {
         "px4_rmse_m": 0.18033679122148086,
-        "slam_rmse_m": 0.14816569989511996,
+        "slam_rmse_m": 0.14816558046667888,
         "peer_constraints": 0,
         "local_loops": 9,
-        "known_pct": 53.54938271604939,
-        "occupied_surface_rmse_m": 0.09988567505122424,
-        "occupied_within_15cm_pct": 77.14808043875686,
+        "known_pct": 53.614197530864196,
+        "occupied_surface_rmse_m": 0.1001829827696802,
+        "occupied_within_15cm_pct": 77.22832722832723,
         "wall_coverage_15cm_pct": 55.63415866599293,
-        "false_free_pct": 0.1800498826724125
+        "false_free_pct": 0.17981900185714708
       },
       {
         "px4_rmse_m": 0.2294486624421769,
-        "slam_rmse_m": 0.2698610205189945,
+        "slam_rmse_m": 0.2688766859587896,
         "peer_constraints": 3,
-        "local_loops": 1,
-        "known_pct": 53.52006172839506,
-        "occupied_surface_rmse_m": 0.09650150145763195,
-        "occupied_within_15cm_pct": 82.43157224697644,
+        "local_loops": 2,
+        "known_pct": 53.535493827160494,
+        "occupied_surface_rmse_m": 0.0971074284416605,
+        "occupied_within_15cm_pct": 81.42216527866752,
         "wall_coverage_15cm_pct": 54.320363820111176,
-        "false_free_pct": 0.19324099069197975
+        "false_free_pct": 0.19315551230444847
       },
       {
         "px4_rmse_m": 0.10245060566395157,
-        "slam_rmse_m": 0.2024620949364418,
+        "slam_rmse_m": 0.20246280495840657,
         "peer_constraints": 3,
         "local_loops": 13,
-        "known_pct": 53.43518518518518,
-        "occupied_surface_rmse_m": 0.13228106221937347,
-        "occupied_within_15cm_pct": 64.00550584996559,
+        "known_pct": 53.47685185185185,
+        "occupied_surface_rmse_m": 0.13254869404570793,
+        "occupied_within_15cm_pct": 64.24619640387276,
         "wall_coverage_15cm_pct": 45.275391611925215,
-        "false_free_pct": 0.243366421333648
+        "false_free_pct": 0.24314765694076038
       }
     ],
     "skipped_slots": [],
@@ -192,7 +192,7 @@
     "drones": [
       {
         "px4_rmse_m": 0.18033679122148086,
-        "slam_rmse_m": 0.14816569989511996,
+        "slam_rmse_m": 0.14816558046667888,
         "peer_constraints": 0,
         "local_loops": 9,
         "known_pct": 53.59104938271605,
@@ -203,7 +203,7 @@
       },
       {
         "px4_rmse_m": 0.2294486624421769,
-        "slam_rmse_m": 0.24234172547977598,
+        "slam_rmse_m": 0.24234169947890888,
         "peer_constraints": 0,
         "local_loops": 2,
         "known_pct": 53.5787037037037,
@@ -214,7 +214,7 @@
       },
       {
         "px4_rmse_m": 0.10245060566395157,
-        "slam_rmse_m": 0.1807322424840509,
+        "slam_rmse_m": 0.18073165058927243,
         "peer_constraints": 0,
         "local_loops": 13,
         "known_pct": 53.41820987654321,
@@ -261,7 +261,7 @@
     "drones": [
       {
         "px4_rmse_m": 0.18033679122148086,
-        "slam_rmse_m": 0.14816569989511996,
+        "slam_rmse_m": 0.14816558046667888,
         "peer_constraints": 0,
         "local_loops": 9,
         "known_pct": 53.38117283950618,
@@ -272,7 +272,7 @@
       },
       {
         "px4_rmse_m": 0.2294486624421769,
-        "slam_rmse_m": 0.24234172547977598,
+        "slam_rmse_m": 0.24234169947890888,
         "peer_constraints": 0,
         "local_loops": 2,
         "known_pct": 53.39043209876543,
@@ -283,7 +283,7 @@
       },
       {
         "px4_rmse_m": 0.10245060566395157,
-        "slam_rmse_m": 0.1807322424840509,
+        "slam_rmse_m": 0.18073165058927243,
         "peer_constraints": 0,
         "local_loops": 13,
         "known_pct": 53.373456790123456,
@@ -379,36 +379,36 @@
     "drones": [
       {
         "px4_rmse_m": 0.18033679122148086,
-        "slam_rmse_m": 0.14816569989511996,
+        "slam_rmse_m": 0.14816558046667888,
         "peer_constraints": 0,
         "local_loops": 9,
-        "known_pct": 53.441358024691354,
-        "occupied_surface_rmse_m": 0.09131317121913596,
-        "occupied_within_15cm_pct": 81.26984126984127,
+        "known_pct": 53.439043209876544,
+        "occupied_surface_rmse_m": 0.09139156034776398,
+        "occupied_within_15cm_pct": 81.23409669211196,
         "wall_coverage_15cm_pct": 57.55432036382011,
         "false_free_pct": 0.19945335007756518
       },
       {
         "px4_rmse_m": 0.2294486624421769,
-        "slam_rmse_m": 0.2667281946883272,
+        "slam_rmse_m": 0.2667281589390765,
         "peer_constraints": 3,
         "local_loops": 1,
-        "known_pct": 53.63503086419753,
-        "occupied_surface_rmse_m": 0.09237640104972412,
-        "occupied_within_15cm_pct": 81.34920634920636,
+        "known_pct": 53.63888888888889,
+        "occupied_surface_rmse_m": 0.09249267095232024,
+        "occupied_within_15cm_pct": 81.21693121693121,
         "wall_coverage_15cm_pct": 57.40272865083376,
-        "false_free_pct": 0.3044162414153149
+        "false_free_pct": 0.3043938591847538
       },
       {
         "px4_rmse_m": 0.10245060566395157,
-        "slam_rmse_m": 0.1186164327790052,
+        "slam_rmse_m": 0.12003196709444042,
         "peer_constraints": 3,
         "local_loops": 13,
-        "known_pct": 53.527006172839506,
-        "occupied_surface_rmse_m": 0.09805937849706141,
-        "occupied_within_15cm_pct": 77.54010695187165,
+        "known_pct": 53.52469135802469,
+        "occupied_surface_rmse_m": 0.09875896583770678,
+        "occupied_within_15cm_pct": 77.0,
         "wall_coverage_15cm_pct": 54.01718039413845,
-        "false_free_pct": 0.287292817679558
+        "false_free_pct": 0.2873224494607179
       }
     ],
     "skipped_slots": [],

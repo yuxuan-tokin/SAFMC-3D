@@ -4,9 +4,14 @@ set -eu
 cd "$(dirname "$0")"
 px=${PX4_HOME:-$HOME/SAFMC-115}
 core=${SAFMC_HOME:-$HOME/SAFMC-core}
+rev=$(cat firmware-revision.txt)
 if [ ! -d "$core" ]; then
  git clone https://github.com/yuxuan-tokin/SAFMC_SWARM_SLAM.git "$core"
- git -C "$core" checkout --detach c06c083cd58b019b5c50a295a9dc181e8f827ef2
+ git -C "$core" checkout --detach "$rev"
+fi
+if [ "$(git -C "$core" rev-parse HEAD)" != "$rev" ]; then
+ echo "Select a clean SAFMC_HOME checkout at $rev. Existing checkout left unchanged." >&2
+ exit 1
 fi
 if [ ! -d "$px" ]; then
  git clone --depth=1 -b v1.15.4 https://github.com/PX4/PX4-Autopilot.git "$px"

@@ -5,7 +5,7 @@
     "drones": [
       {
         "px4_rmse_m": 0.21272023790481784,
-        "slam_rmse_m": 0.22384204273781536,
+        "slam_rmse_m": 0.22384210067782703,
         "peer_constraints": 0,
         "local_loops": 7,
         "known_pct": 24.003858024691358,

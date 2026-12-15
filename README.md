@@ -99,10 +99,11 @@ bash setup.sh
 
 The setup creates ~/SAFMC-115 and ~/SAFMC-core unless already present.
 For a private core checkout, authenticate Git first or set SAFMC_HOME to
-a local copy of [the matching SAFMC source](https://github.com/yuxuan-tokin/SAFMC_SWARM_SLAM/tree/c06c083cd58b019b5c50a295a9dc181e8f827ef2).
-New core clones use the linked revision. Existing checkouts are reused as-is. Update them to c06c083 to test shared storage.
-The recorded results came from core 71f47ad. The migration changed documentation
-and moved experiment files without changing the compiled SLAM sources.
+a local copy of [the matching SAFMC source](https://github.com/yuxuan-tokin/SAFMC_SWARM_SLAM/tree/eb8c2902fee89118b970a847c339c5bd38a87dfd).
+New clones use the revision in firmware-revision.txt. Both build paths check that revision. For an existing checkout, use a clean worktree at eb8c290 and set SAFMC_HOME to that directory. The build leaves other revisions untouched.
+We reran the nine lightweight cases and eight saved Gazebo/PX4 cases with eb8c290. All 17 score rows agree with the [shared storage validation](diagnostics/storage/scores.csv). The simulator supplies positions directly. The firmware change disables jump correction in the MAVLink receiver, which the synthetic streams bypass.
+For real ESP telemetry and the three initial heading assumptions see the private [flight replay repository](https://github.com/yuxuan-tokin/SAFMC-Flight-Replay).
+
 Use PX4_HOME to override the PX4 directory. Use a dedicated
 checkout because setup patches its Gazebo bridge and x500 startup profile.
 Set SAFMC_ENV to reuse a Python virtual environment or leave it unset to
@@ -232,10 +233,10 @@ also marked more true obstacles as free, so no single mode won every metric.
 | PX4 only | 17.07 cm | 7.11 cm | 23.53% | 28.60% | 0.119% |
 | Independent | 19.04 cm | 10.26 cm | 23.40% | 23.83% | 0.072% |
 | Map only · reliable | 19.04 cm | 9.51 cm | 53.53% | 52.89% | 0.398% |
-| Full · reliable | 20.68 cm | 11.22 cm | 53.52% | 50.94% | 0.201% |
+| Full · reliable | 20.65 cm | 11.26 cm | 53.57% | 50.93% | 0.200% |
 | Map only · lossy | 19.04 cm | 9.45 cm | 53.38% | 54.71% | 0.278% |
-| Full · lossy | 20.68 cm | 10.96 cm | 53.50% | 51.74% | 0.206% |
-| Full · burst loss (N2) | 17.78 cm | 9.39 cm | 53.53% | 56.32% | 0.264% |
+| Full · lossy | 20.65 cm | 10.99 cm | 53.54% | 51.74% | 0.205% |
+| Full · burst loss (N2) | 17.83 cm | 9.42 cm | 53.53% | 56.32% | 0.264% |
 
 PX4 only projects scans at raw PX4 poses without optimization. Independent
 runs local ICP and PGO. Map only adds peer scans and pose updates to the
@@ -263,9 +264,9 @@ spurious obstacles. Read them alongside coverage and false-free rates.
 
 | Cutoff | Independent | Map only · reliable | Full · reliable | Full · lossy |
 |---|---:|---:|---:|---:|
-| 15 cm | 7.40 cm | 6.15 cm | 7.50 cm | 7.49 cm |
-| 30 cm | 11.38 cm | 9.41 cm | 10.41 cm | 10.32 cm |
-| 50 cm | 16.18 cm | 12.99 cm | 13.78 cm | 13.68 cm |
+| 15 cm | 7.40 cm | 6.15 cm | 7.57 cm | 7.56 cm |
+| 30 cm | 11.38 cm | 9.41 cm | 10.45 cm | 10.36 cm |
+| 50 cm | 16.18 cm | 12.99 cm | 13.80 cm | 13.70 cm |
 
 [Matched scores](data/common.json) include this four-mode audit and a
 separate six-mode comparison. Both exclude N2. Adding modes changes which cells qualify.
