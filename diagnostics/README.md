@@ -15,10 +15,10 @@ comes from a separate flight in the same arena.
 
 | Setting | Odometry / ICP yaw | Independent XY | Collaborative XY | Solo XY | Solo surface |
 |---|---|---:|---:|---:|---:|
-| A (default) | 0.1° / 3° | 19.04 | 20.68 | 22.38 | 8.96 |
-| B | 0.3° / 3° | 14.96 | 18.48 | 19.47 | 8.29 |
-| C | 0.1° / 0.5° | 19.02 | 22.48 | 14.56 | 12.26 |
-| D | 0.3° / 0.5° | 9.58 | 11.34 | 15.50 | 6.39 |
+| A (default) | 0.1° / 3° | 19.04 | 20.65 | 22.38 | 8.96 |
+| B | 0.3° / 3° | 17.65 | 20.68 | 19.47 | 8.29 |
+| C | 0.1° / 0.5° | 19.02 | 22.48 | 14.50 | 11.84 |
+| D | 0.3° / 0.5° | 9.35 | 11.31 | 16.33 | 7.84 |
 
 [Swarm rows](weights.csv) and [solo rows](solo-weights.csv) include accepted
 constraints. D improved the average on these recordings. This is a calibration
@@ -33,8 +33,8 @@ was 0.32 cm. With noise it was 1.29 cm. The simulated and assumed mounting
 geometry match, so this does not validate mounting errors on hardware.
 
 [Input comparison](original.csv) keeps the default weights except for D.
-Independent XY errors averaged 19.04 with recorded simulation inputs, 21.82
-with clean depth, 6.38 with truth motion, and 8.91 with both replacements.
+Independent XY errors averaged 19.04 with recorded simulation inputs, 23.11
+with clean depth, 6.38 with truth motion, and 6.66 with both replacements.
 Clean depth restores the ideal rays after the initial pre-frame. Truth motion
 is sampled at the original telemetry times, so it still includes timing error.
 Cleaner measurements can change which matches pass ICP.
@@ -48,9 +48,9 @@ The longest logged gap fell from 1,096 to 324 ms. All three stayed in
 offboard mode with the same one-second timeout. Multiple settings changed
 together. A single repeat cannot isolate the cause or guarantee reliability.
 
-The [repeat input](raw.npz) and [scores](repeat.csv) show 19.67 cm default
+The [repeat input](raw.npz) and [scores](repeat.csv) show 19.84 cm default
 vs 14.72 cm D independent trajectory error. Drone 0 surface error increased
-from 8.53 to 13.76 cm. These trials used arena 17.
+from 9.00 to 13.76 cm. These trials used arena 17.
 
 ## Constraint audit
 
