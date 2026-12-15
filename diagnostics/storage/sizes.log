@@ -1,0 +1,8 @@
+old          U ls_slam_static_bytes
+old 00000000 00140796 B peer_bytes
+old 00000000 00001424 B scan_bytes
+old 00000000 00000016 T slam_static_bytes
+new          U ls_slam_static_bytes
+new 00000000 00057596 B peer_bytes
+new 00000000 00001424 B scan_bytes
+new 00000000 00000016 T slam_static_bytes

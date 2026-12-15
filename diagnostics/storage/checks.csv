@@ -1,0 +1,92 @@
+solo.json,True
+swarm.json,True
+lightweight/results.json,True
+lightweight/network.json,True
+lightweight/build/token-timing.csv,True
+realflight/results/flights.csv,True
+realflight/results/nodes.csv,True
+solo-weights.csv,True
+swarm-weights.csv,True
+original.csv,True
+repeat.csv,True
+projection.csv,True
+burst.gz,True
+independent.gz,True
+lossy.gz,True
+map-lossy.gz,True
+map-only.gz,True
+px4.gz,True
+reliable.gz,True
+17-independent.npz network,True
+17-independent.npz maps,True
+17-independent.npz own,True
+17-independent.npz tracks,True
+17-independent.npz estimates,True
+17-independent.npz commits,True
+17-independent.npz surface,True
+17-independent.npz times,True
+17-lossy.npz network,True
+17-lossy.npz maps,True
+17-lossy.npz own,True
+17-lossy.npz tracks,True
+17-lossy.npz estimates,True
+17-lossy.npz commits,True
+17-lossy.npz surface,True
+17-lossy.npz times,True
+17-reliable.npz network,True
+17-reliable.npz maps,True
+17-reliable.npz own,True
+17-reliable.npz tracks,True
+17-reliable.npz estimates,True
+17-reliable.npz commits,True
+17-reliable.npz surface,True
+17-reliable.npz times,True
+42-independent.npz network,True
+42-independent.npz maps,True
+42-independent.npz own,True
+42-independent.npz tracks,True
+42-independent.npz estimates,True
+42-independent.npz commits,True
+42-independent.npz surface,True
+42-independent.npz times,True
+42-lossy.npz network,True
+42-lossy.npz maps,True
+42-lossy.npz own,True
+42-lossy.npz tracks,True
+42-lossy.npz estimates,True
+42-lossy.npz commits,True
+42-lossy.npz surface,True
+42-lossy.npz times,True
+42-reliable.npz network,True
+42-reliable.npz maps,True
+42-reliable.npz own,True
+42-reliable.npz tracks,True
+42-reliable.npz estimates,True
+42-reliable.npz commits,True
+42-reliable.npz surface,True
+42-reliable.npz times,True
+83-independent.npz network,True
+83-independent.npz maps,True
+83-independent.npz own,True
+83-independent.npz tracks,True
+83-independent.npz estimates,True
+83-independent.npz commits,True
+83-independent.npz surface,True
+83-independent.npz times,True
+83-lossy.npz network,True
+83-lossy.npz maps,True
+83-lossy.npz own,True
+83-lossy.npz tracks,True
+83-lossy.npz estimates,True
+83-lossy.npz commits,True
+83-lossy.npz surface,True
+83-lossy.npz times,True
+83-reliable.npz network,True
+83-reliable.npz maps,True
+83-reliable.npz own,True
+83-reliable.npz tracks,True
+83-reliable.npz estimates,True
+83-reliable.npz commits,True
+83-reliable.npz surface,True
+83-reliable.npz times,True
+flight viewer all frames,True

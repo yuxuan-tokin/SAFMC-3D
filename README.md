@@ -5,6 +5,17 @@ The bundled sessions play locally without running Gazebo or PX4.
 
 ![Arena 17 with three drones, selected ToF rays, and a peer map](preview.png)
 
+## Shared peer scans
+
+Drone 2 can use up to 64 scans from Drone 0 and 64 from Drone 1 for ICP.
+The grid keeps the points once per peer and node. ICP reads those same points.
+The local graph still holds 64 nodes. All group members contribute to the map,
+and only lower IDs provide peer matches.
+
+All 92 paired checks matched. The optional peer graph saves 81.25 KiB on
+ESP32-S3. [Results and limitations](diagnostics/storage/README.md) ·
+[Three slides](diagnostics/storage/slides.html) (download and open locally).
+
 ## Experiment directory
 
 This repository owns both simulators, their shared radio and scoring code,
@@ -89,8 +100,8 @@ bash setup.sh
 
 The setup creates ~/SAFMC-115 and ~/SAFMC-core unless already present.
 For a private core checkout, authenticate Git first or set SAFMC_HOME to
-a local copy of [the matching SAFMC source](https://github.com/yuxuan-tokin/SAFMC_SWARM_SLAM/tree/37cec6443b1e01854f26dd7dc82a1269c1bb8c54).
-New core clones use the linked revision. Existing checkouts are reused as-is.
+a local copy of [the matching SAFMC source](https://github.com/yuxuan-tokin/SAFMC_SWARM_SLAM/tree/c06c083cd58b019b5c50a295a9dc181e8f827ef2).
+New core clones use the linked revision. Existing checkouts are reused as-is. Update them to c06c083 to test shared storage.
 The recorded results came from core 71f47ad. The migration changed documentation
 and moved experiment files without changing the compiled SLAM sources.
 Use PX4_HOME to override the PX4 directory. Use a dedicated

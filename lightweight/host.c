@@ -88,7 +88,11 @@ int receive(int owner,int k,int rev,Record *r,int update) {
     records[owner][k]=*r;
     if (owner>self) return 1;
     if (update) return slam_peer_pose(owner,1,k,rev,&r->pose);
+#ifdef SLAM_PEER_SHARED_STORAGE
+    return slam_peer_scan_ref(owner,1,k,rev,&r->pose,&records[owner][k].scan);
+#else
     return slam_peer_scan(owner,1,k,rev,&r->pose,&r->scan);
+#endif
 }
 
 void render(int count,int shared,unsigned char *out) {
