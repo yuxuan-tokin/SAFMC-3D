@@ -13,8 +13,7 @@ The local graph still holds 64 nodes. All group members contribute to the map,
 and only lower IDs provide peer matches.
 
 All 92 paired checks matched. The optional peer graph saves 81.25 KiB on
-ESP32-S3. [Results and limitations](diagnostics/storage/README.md) ·
-[Three slides](diagnostics/storage/slides.html) (download and open locally).
+ESP32-S3. [Results and limitations](diagnostics/storage/README.md).
 
 ## Experiment directory
 
