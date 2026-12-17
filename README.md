@@ -1,4 +1,4 @@
-# Current replay results · 7b34e73
+# Current replay results - 7b34e73
 
 100 ms frame age, 4 cm peer fit, 1 m in-flight correction limit. Mean of drone RMSEs in the fixed simulator world with known starts. No per-drone post-fit. Gazebo inputs are saved flights. Earlier diagnostics and figures below are historical. Use firmware-revision.txt for the current checkout.
 
