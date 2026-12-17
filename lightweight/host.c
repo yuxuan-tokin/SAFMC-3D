@@ -70,7 +70,7 @@ int solve(int count,int final,int *stats) {
     Record *last=&records[self][count-1];
     if (!report.solved || n!=count) return 0;
     float *end=result[count-1];
-    if (!final && hypotf(end[0]-last->pose.x,end[1]-last->pose.y)>.5f) return 0;
+    if (!final && hypotf(end[0]-last->pose.x,end[1]-last->pose.y)>1.0f) return 0;
     slam_commit_poses(result,n);
     for (int j=0;j<count;j++) slam_graph_get_pose(j,&records[self][j].pose);
     correction.yaw=end[2];

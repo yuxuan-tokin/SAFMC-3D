@@ -5,14 +5,14 @@
     "drones": [
       {
         "px4_rmse_m": 0.21272023790481784,
-        "slam_rmse_m": 0.22384210067782703,
+        "slam_rmse_m": 0.1855087715299983,
         "peer_constraints": 0,
-        "local_loops": 7,
-        "known_pct": 24.003858024691358,
-        "occupied_surface_rmse_m": 0.08964214570007954,
-        "occupied_within_15cm_pct": 84.52380952380952,
-        "wall_coverage_15cm_pct": 28.70136432541688,
-        "false_free_pct": 0.06899497322337944
+        "local_loops": 8,
+        "known_pct": 24.084876543209877,
+        "occupied_surface_rmse_m": 0.11752250193702679,
+        "occupied_within_15cm_pct": 68.3076923076923,
+        "wall_coverage_15cm_pct": 24.30520464881253,
+        "false_free_pct": 0.45151158225363175
       }
     ],
     "skipped_slots": [],

@@ -1,3 +1,29 @@
+# Current replay results · 7b34e73
+
+100 ms frame age, 4 cm peer fit, 1 m in-flight correction limit. Mean of drone RMSEs in the fixed simulator world with known starts. No per-drone post-fit. Gazebo inputs are saved flights. Earlier diagnostics and figures below are historical. Use firmware-revision.txt for the current checkout.
+
+| Case | Final trajectory cm | Occupied surface cm |
+|---|---:|---:|
+| Solo independent | 18.55 | 11.75 |
+| Swarm independent | 21.41 | 12.00 |
+| Swarm reliable | 20.14 | 14.13 |
+| Swarm lossy | 20.06 | 13.87 |
+| Swarm map-only | 21.41 | 14.07 |
+| Swarm map-lossy | 21.41 | 13.93 |
+| Swarm px4 | 17.07 | 7.11 |
+| Swarm burst | 21.53 | 14.77 |
+| 17 independent | 14.22 | 9.72 |
+| 17 reliable | 11.42 | 8.85 |
+| 17 lossy | 11.42 | 9.12 |
+| 42 independent | 19.90 | 11.22 |
+| 42 reliable | 16.67 | 11.16 |
+| 42 lossy | 16.67 | 11.51 |
+| 83 independent | 17.60 | 7.42 |
+| 83 reliable | 18.63 | 8.49 |
+| 83 lossy | 18.63 | 8.48 |
+
+## Earlier release notes and setup
+
 # SAFMC 3D Flight Lab
 
 Explore the same arena in a WebGL flight view and a 5 cm occupancy grid.
@@ -100,7 +126,7 @@ bash setup.sh
 The setup creates ~/SAFMC-115 and ~/SAFMC-core unless already present.
 For a private core checkout, authenticate Git first or set SAFMC_HOME to
 a local copy of [the matching SAFMC source](https://github.com/yuxuan-tokin/SAFMC_SWARM_SLAM/tree/eb8c2902fee89118b970a847c339c5bd38a87dfd).
-New clones use the revision in firmware-revision.txt. Both build paths check that revision. For an existing checkout, use a clean worktree at eb8c290 and set SAFMC_HOME to that directory. The build leaves other revisions untouched.
+New clones use the revision in firmware-revision.txt. Both build paths check that revision. For an existing checkout, use a clean worktree at 7b34e73 and set SAFMC_HOME to that directory. The build leaves other revisions untouched.
 We reran the nine lightweight cases and eight saved Gazebo/PX4 cases with eb8c290. All 17 score rows agree with the [shared storage validation](diagnostics/storage/scores.csv). The simulator supplies positions directly. The firmware change disables jump correction in the MAVLink receiver, which the synthetic streams bypass.
 For real ESP telemetry and the three initial heading assumptions see the private [flight replay repository](https://github.com/yuxuan-tokin/SAFMC-Flight-Replay).
 
